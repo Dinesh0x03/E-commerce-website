@@ -1,16 +1,16 @@
 .deals-of-the-day{
-    width: 100%;
-    height: 300px;
-    background-color: rgb(175, 175, 181);
-    display: flex;
-    justify-content: center;
+  width: 100%;
+  height: 300px;
+  background-color: rgb(175, 175, 181);
+  display: flex;
+  justify-content: center;
 }
 
 #e{
-    background-color: #ffffff; 
+  background-color: #ffffff; 
   width: 230px;
   height: 250px;
-    display: flex;
+  display: flex;
   align-items: center; 
   justify-content:center;
   border-radius: 10px; 
@@ -19,18 +19,34 @@
 }
 
 #e:hover{
-  
   transform: scale(1.05); 
   cursor: pointer; 
 }
 
-
-.productslist{
-    display: flex;
-    justify-content: space-around;
-    padding-bottom:  10px;
-}
-
 .product-category{
-    padding-bottom: 10px;
+  padding:10px;
+  background-color: white;
 }
+
+.product-list{
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  justify-content: flex-start;
+ 
+}
+
+.electronics{
+  margin: 10px;
+}
+.elecltonics h1{
+  padding: 5px 5px;
+  
+}
+.cloths{
+  margin-bottom: 10px;
+}
+.jewelery{
+  margin-bottom: 10px;
+}
+
