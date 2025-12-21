@@ -28,7 +28,7 @@ const Header = () => {
             
             {/* Logo */}
             <div className="logo-section">
-              <a href='/'>
+              <a href='/' style={{ textDecoration: "none" }}>
                 <div className="logo-container">
                   <div className="logo-icon"  onClick={onClickhome}>
                     <span className="logo-text">Λ</span>

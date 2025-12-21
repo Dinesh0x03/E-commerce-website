@@ -9,7 +9,7 @@ const Cart = () => {
 
   return (
     <div>
-    <Header></Header>
+    <Header />
         <div className="cart-container">
             
                 <div className="cart-container">
@@ -76,7 +76,7 @@ const Cart = () => {
                 </button>
                 </div>
         </div>
-    <Footer></Footer>
+    <Footer />
     </div>
   );
 };

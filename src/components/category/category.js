@@ -3,87 +3,66 @@ import Product from "../product/product";
 import "./categorystyle.css";
 import Header from '../header/header';
 import Footer from '../footer/footer';
-import { useNavigate } from 'react-router-dom';
-import { useState } from 'react';
-import blackShirt from '../assets/images/cloths/blackShirt.jpg';
+import { useNavigate ,useLocation} from 'react-router-dom';
+import { useState,useEffect } from 'react';
+import { CloudMoonRain } from "lucide-react";
+import { useParams } from 'react-router-dom'
+import axios from "axios";
 
 
-function ProductCategory({ categoryName = "Products", products = [] }) {
-    const [product] = useState({
-      
-      name: "Blackshirt",
-      image: blackShirt,
-      price: "$19.00",
-      description: "Featuring a solid pattern, this men's shirt brings a classic and timeless appeal to your wardrobe. You can enjoy the versatility of this design, making it an ideal choice for various occasions, from business meetings to evening gatherings.",
-      features: [
-        "Premium quality materials",
-        
-        "Great value for money"
-      ]
-    });
 
-    const [buttonState, setButtonState] = useState({
-      text: 'Add to Cart',
-      isProcessing: false
-    });
+function ProductCategory() {
 
-    const handleBuyProduct = () => {
-      // Simple alert for demo purposes
-      alert(`Added ${product.name} to cart!\nPrice: ${product.price}`);
-      
-      // Visual feedback
-      setButtonState({
-        text: 'Added to Cart!',
-        isProcessing: true
-      });
-      
-      setTimeout(() => {
-        setButtonState({
-          text: 'Add to Cart',
-          isProcessing: false
-        });
-      }, 1000);
-    };
+  const {id}  = useParams() 
+  const [product , setProduct] = useState({});
+  const [buttonState,setButtonstate] = useState("BUY NOW");
+
+  
+  useEffect(() => {
+    async function getProduct() {
+      const res = await axios.get(`https://fakestoreapi.com/products/${id}`);
+      setProduct(res.data)
+    }
+    getProduct();
+  }, [id]);
+
+  console.log(product)
+  
+  function handleBuyProduct(){
+    setButtonstate("Product Added To Cart");
+  }
+
   return (
     
     <div>
-      <Header></Header>
+      <Header />
           <div className="container">
-          <div className="product-display">
-            <div className="product-image">
-              <img 
-                src={product.image} 
-                alt={product.name}
-                className="product-img"
-              />
-            </div>
-            
-            <div className="product-details">
-              <h1 className="product-name">{product.name}</h1>
-              <div className="product-price">{product.price}</div>
-              <p className="product-description">
-                {product.description}
-              </p>
-              
-              <div className="product-features">
-                <h4>Key Features:</h4>
-                <ul className="features-list">
-                  {product.features.map((feature, index) => (
-                    <li key={index}>{feature}</li>
-                  ))}
-                </ul>
+            <div className="product-display">
+              <div className="product-image">
+                <img 
+                  src={product.image} 
+                  alt={product.title}
+                  className="product-img"
+                />
               </div>
               
-              <button 
-                className={`buy-button ${buttonState.isProcessing ? 'processing' : ''}`}
-                onClick={handleBuyProduct}
-              >
-                {buttonState.text}
-              </button>
+              <div className="product-details">
+                <h1 className="product-name">{product.title}</h1>
+                <div className="product-price">${product.price}</div>
+                {/* <p>Rating: {product.rating.rate}/5</p> */}
+                <p className="product-description">
+                  {product.description}
+                </p>
+                
+                
+                <button className="buy-button"
+                
+                  // className={`buy-button ${buttonState.isProcessing ? 'processing' : ''}`}
+                  onClick={handleBuyProduct}>{buttonState}</button>
+              </div>
             </div>
           </div>
-          </div>
-      <Footer></Footer>
+      <Footer />
     </div>
   );
    
